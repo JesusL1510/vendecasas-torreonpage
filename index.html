@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VENDECASASTORREON | Compramos casas</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons (para íconos pro) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <style>
+    :root{
+      --brand-dark: #0b2a5b;
+      --brand-blue: #0d6efd;
+      --brand-soft: rgba(13,110,253,.10);
+
+      --bg: #f6f7fb;
+      --text: #0b1220;
+      --muted: rgba(11,18,32,.65);
+
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+
+      --shadow-sm: 0 10px 30px rgba(0,0,0,.06);
+      --shadow-md: 0 18px 45px rgba(0,0,0,.10);
+    }
+
+    body{
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* ====== NAVBAR ====== */
+    .navbar{
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,.92) !important;
+    }
+
+    .navbar .nav-link{
+      color: rgba(11,18,32,.75);
+      transition: .2s;
+    }
+
+    .navbar .nav-link:hover{
+      color: var(--brand-blue);
+    }
+
+    /* ========================= */
+    /* LOGO + NAVBAR PRO */
+    /* ========================= */
+
+    .navbar{
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .navbar-brand{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0;
+    }
+
+    .navbar-brand img{
+      height: 150px;       /* 🔥 grande */
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Evita que el menú baje o se vea raro */
+    .navbar-nav .nav-link{
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    /* Ajuste en móvil */
+    @media (max-width: 576px){
+      .navbar{
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      .navbar-brand img{
+        height: 75px;
+      }
+    }
+
+    /* ====== HERO ====== */
+    .hero{
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(900px 600px at 10% 20%, rgba(13,110,253,.40), transparent 60%),
+        radial-gradient(900px 600px at 90% 30%, rgba(11,42,91,.55), transparent 55%),
+        linear-gradient(135deg, #0d6efd 0%, #0b2a5b 65%, #081b3c 100%);
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,.20), rgba(0,0,0,.45));
+      pointer-events:none;
+    }
+
+    .hero > .container{
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.18);
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+
+    .hero h1{
+      letter-spacing: .2px;
+      line-height: 1.05;
+    }
+
+    .hero p.lead{
+      color: rgba(255,255,255,.85);
+      max-width: 52ch;
+    }
+
+    .hero-card{
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255,255,255,.18);
+      overflow: hidden;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card .form-control{
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.10);
+    }
+
+    .hero-card .btn{
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+
+    /* ====== SECTIONS ====== */
+    section{
+      scroll-margin-top: 100px;
+    }
+
+    .section-title{
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .section-subtitle{
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    /* ====== CARDS ====== */
+    .card{
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prop-card{
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .prop-card:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 20px 55px rgba(0,0,0,.14);
+    }
+
+    .prop-card img{
+      transition: transform .25s ease;
+    }
+
+    .prop-card:hover img{
+      transform: scale(1.03);
+    }
+
+    .prop-price{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(13,110,253,.10);
+      border: 1px solid rgba(13,110,253,.18);
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    /* ====== INPUTS ====== */
+    .form-control, .form-select{
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,.10);
+    }
+
+    .form-control:focus, .form-select:focus{
+      box-shadow: 0 0 0 .25rem rgba(13,110,253,.12);
+      border-color: rgba(13,110,253,.45);
+    }
+
+    /* ====== BUTTONS ====== */
+    .btn{
+      border-radius: 14px;
+      font-weight: 700;
+      padding: 10px 14px;
+    }
+
+    .btn-primary{
+      box-shadow: 0 12px 30px rgba(13,110,253,.18);
+    }
+
+    .btn-dark{
+      box-shadow: 0 12px 30px rgba(0,0,0,.16);
+    }
+
+    /* ====== WHATSAPP FLOAT ====== */
+    .whatsapp-float{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 9999;
+      border-radius: 999px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 45px rgba(0,0,0,.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    /* ====== ADMIN UI ====== */
+    .soft-shadow{
+      box-shadow: var(--shadow-sm);
+    }
+
+    .admin-sidebar{
+      border-right: 1px solid rgba(0,0,0,.08);
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(255,255,255,.96), rgba(255,255,255,.85));
+      backdrop-filter: blur(10px);
+    }
+
+    .admin-navbtn{
+      width: 100%;
+      text-align: left;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid rgba(0,0,0,.06);
+      background: rgba(255,255,255,.75);
+      transition: .18s;
+      font-weight: 800;
+    }
+
+    .admin-navbtn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 14px 35px rgba(0,0,0,.10);
+    }
+
+    .admin-navbtn.active{
+      background: rgba(13,110,253,.10);
+      border: 1px solid rgba(13,110,253,.22);
+      color: var(--brand-dark);
+    }
+
+    .thumb{
+      width: 72px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.10);
+    }
+
+    .thumb-lg{
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,.10);
+    }
+
+    @media (max-width: 576px){
+      .thumb-lg{ height: 240px; }
+    }
+
+    .hidden{ display:none !important; }
+
+    /* Modal Admin */
+    .modal-admin .modal-content{
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 30px 90px rgba(0,0,0,.25);
+    }
+
+    .modal-admin .modal-header{
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid rgba(0,0,0,.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-admin .modal-body{
+      padding: 0;
+      background: #f4f6fb;
+    }
+
+    .admin-wrap{
+      min-height: 70vh;
+    }
+
+    .admin-left{
+      background: transparent;
+    }
+
+    .admin-right{
+      background: transparent;
+    }
+
+    .admin-card{
+      border-radius: 20px;
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    /* ====== MAPA EN DATOS ====== */
+    .mapa-datos{
+      width: 100%;
+      margin-top: 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,.10);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mapa-datos iframe{
+      display: block;
+      width: 100%;
+      height: 300px;
+      border: 0;
+    }
+
+    .btn-maps{
+      display: inline-block;
+      margin-top: 12px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: #111;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      width: 100%;
+      text-align: center;
+      transition: .2s;
+    }
+
+    .btn-maps:hover{
+      opacity: .92;
+      transform: translateY(-1px);
+    }
+
+    /* ====== FOOTER ====== */
+    footer{
+      background: #0b1220 !important;
+    }
+
+    /* ========================= */
+    /* NAV HIDE ON SCROLL */
+    /* ========================= */
+    .navbar {
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .navbar.nav-hidden {
+      transform: translateY(-120%);
+    }
+
+    .navbar.nav-shadow {
+      box-shadow: 0 12px 30px rgba(0,0,0,.10);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom">
+    <div class="container">
+
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+        <img src="logo.jpg" alt="Logo VENDECASASTORREON">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-lg-2 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#nosotros">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#servicios">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#propiedades">Propiedades</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#contacto">Contacto</a></li>
+
+          <li class="nav-item">
+            <button id="btnAdmin" class="btn btn-dark ms-lg-3">
+              <i class="bi bi-shield-lock me-2"></i> Admin
+            </button>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="inicio" class="hero">
+    <div class="container py-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+
+          <div class="hero-badge mb-3">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Torreón, Coahuila</span>
+          </div>
+
+          <h1 class="display-5 fw-bold">
+            VENDECASAS TORREÓN
+          </h1>
+
+          <p class="lead mt-3">
+            Compra • Venta • Traspasos — asesoría profesional y trato serio.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <button id="btnVerPropiedades" class="btn btn-light btn-lg fw-semibold">
+              <i class="bi bi-houses me-2"></i> Ver propiedades
+            </button>
+            <button id="btnWhatsHero" class="btn btn-outline-light btn-lg">
+              <i class="bi bi-whatsapp me-2"></i> WhatsApp
+            </button>
+          </div>
+
+          <div class="mt-4 text-white-50 small">
+            <i class="bi bi-check2-circle me-2"></i> Respuesta rápida • Atención de lunes a sábado
+          </div>
+
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-card p-4">
+            <h5 class="fw-bold mb-2">Contacto rápido</h5>
+            <p class="text-muted mb-3">
+              Escríbenos y te damos información en minutos.
+            </p>
+
+            <input
+              id="buscadorHero"
+              type="text"
+              class="form-control form-control-lg"
+              placeholder="Ej: Quiero vender mi casa..."
+            />
+
+            <button id="btnBuscarHero" class="btn btn-primary w-100 mt-3">
+              <i class="bi bi-send-fill me-2"></i> Enviar mensaje
+            </button>
+
+            <div class="small text-muted mt-3">
+              <i class="bi bi-shield-check me-2"></i>
+              Tus datos se usan solo para contactarte.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros" class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="section-title">¿Quiénes somos?</h2>
+          <p class="section-subtitle mt-2">
+            Somos una empresa inmobiliaria ubicada en Torreón, Coahuila.
+            Con 8 años de experiencia sirviendo a nuestros clientes de manera profesional.
+          </p>
+
+          <div class="row g-2 mt-3">
+            <div class="col-12">
+              <div class="p-3 bg-white rounded-4 border soft-shadow">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="fs-4 text-primary"><i class="bi bi-cash-coin"></i></div>
+                  <div>
+                    <div class="fw-bold">Compra directa y trato serio</div>
+                    <div class="text-muted small">Procesos claros, sin complicaciones.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="p-3 bg-white rounded-4 border soft-shadow">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="fs-4 text-primary"><i class="bi bi-file-earmark-text"></i></div>
+                  <div>
+                    <div class="fw-bold">Revisión y asesoría del proceso</div>
+                    <div class="text-muted small">Te acompañamos en cada paso.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="p-3 bg-white rounded-4 border soft-shadow">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="fs-4 text-primary"><i class="bi bi-arrow-left-right"></i></div>
+                  <div>
+                    <div class="fw-bold">Traspasos</div>
+                    <div class="text-muted small">Opciones rápidas y seguras.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="p-3 bg-white rounded-4 border soft-shadow">
+                <div class="d-flex align-items-start gap-3">
+                  <div class="fs-4 text-primary"><i class="bi bi-house-check"></i></div>
+                  <div>
+                    <div class="fw-bold">Venta de propiedades</div>
+                    <div class="text-muted small">Publicación y atención profesional.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-lg-6">
+          <div class="p-4 rounded-4 bg-white border soft-shadow">
+            <h5 class="fw-bold mb-2">Zonas principales</h5>
+            <p class="text-muted mb-3">Compramos y vendemos en:</p>
+
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge text-bg-primary px-3 py-2 rounded-pill">Matamoros</span>
+              <span class="badge text-bg-primary px-3 py-2 rounded-pill">Torreón</span>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="d-flex gap-3 align-items-center">
+              <div class="fs-2 text-primary"><i class="bi bi-award-fill"></i></div>
+              <div>
+                <div class="fw-bold">8 años de experiencia</div>
+                <div class="text-muted small">Atención seria y resultados.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="section-title">Servicios</h2>
+        <p class="section-subtitle mx-auto mt-2">
+          Soluciones claras para compra, venta y traspasos.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 rounded-4">
+            <div class="card-body p-4">
+              <div class="fs-2 text-primary mb-2"><i class="bi bi-house-dash-fill"></i></div>
+              <h5 class="card-title fw-bold">Compramos tu casa Infonavit</h5>
+              <p class="card-text text-muted mb-0">
+                Vandalizada o con adeudos. Te asesoramos para resolverlo.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 rounded-4">
+            <div class="card-body p-4">
+              <div class="fs-2 text-primary mb-2"><i class="bi bi-building-check"></i></div>
+              <h5 class="card-title fw-bold">Correduría de propiedades</h5>
+              <p class="card-text text-muted mb-0">
+                Propiedades disponibles para venta en Torreón y alrededores.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 rounded-4">
+            <div class="card-body p-4">
+              <div class="fs-2 text-primary mb-2"><i class="bi bi-arrow-repeat"></i></div>
+              <h5 class="card-title fw-bold">Traspasos y Autocompras</h5>
+              <p class="card-text text-muted mb-0">
+                Gestión y acompañamiento profesional al momento del trámite.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPIEDADES -->
+  <section id="propiedades" class="py-5">
+    <div class="container">
+
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+        <div>
+          <h2 class="section-title mb-1">Propiedades disponibles</h2>
+          <p class="section-subtitle mb-0">Propiedades en venta y traspasos.</p>
+        </div>
+
+        <div style="max-width: 420px; width:100%;">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-0" style="border-radius: 14px 0 0 14px;">
+              <i class="bi bi-search"></i>
+            </span>
+            <input
+              id="buscador"
+              type="text"
+              class="form-control"
+              placeholder="Ej: Casa, Traspaso, Centro..."
+              style="border-radius: 0 14px 14px 0;"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div id="listaPropiedades" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-6">
+          <h2 class="section-title">Contacto</h2>
+          <p class="section-subtitle">
+            Si quieres vender tu casa o preguntar por una propiedad, envíanos mensaje.
+          </p>
+
+          <form id="formContacto" class="bg-white p-4 rounded-4 soft-shadow border">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Nombre</label>
+              <input type="text" id="nombre" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Teléfono</label>
+              <input type="tel" id="telefono" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Asunto</label>
+              <textarea id="mensaje" class="form-control" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+              <i class="bi bi-send-fill me-2"></i> Enviar
+            </button>
+
+            <p id="respuestaForm" class="mt-3 mb-0 fw-semibold"></p>
+          </form>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="p-4 rounded-4 border bg-white soft-shadow">
+            <h5 class="fw-bold mb-3">Datos</h5>
+
+            <p class="mb-1">
+              <b>Ubicación:</b> Calz México 77, Nueva California, 27089 Torreón, Coah.
+            </p>
+            <p class="mb-1"><b>Horario:</b> Lunes a Sábado</p>
+            <p class="mb-1"><b>Servicios:</b> Compra directa, Venta y Traspasos</p>
+            <p class="mb-1"><b>Telefono:</b> 8712328625 / 8713003587</p>
+
+            <!-- MAPA -->
+            <div class="mapa-datos">
+              <iframe
+                title="Ubicación - Calz México 77, Torreón"
+                src="https://www.google.com/maps?q=Calz%20M%C3%A9xico%2077,%20Nueva%20California,%2027089%20Torre%C3%B3n,%20Coah.&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <!-- BOTÓN GOOGLE MAPS -->
+            <a
+              class="btn-maps"
+              href="https://www.google.com/maps/search/?api=1&query=Calz%20M%C3%A9xico%2077,%20Nueva%20California,%2027089%20Torre%C3%B3n,%20Coah."
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="bi bi-map-fill me-2"></i> Ver en Google Maps
+            </a>
+
+            <hr>
+
+            <p class="text-muted mb-0">
+              También puedes pedir información directamente desde una propiedad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-white py-4">
+    <div class="container text-center">
+      <p class="mb-1 fw-bold">© <span id="anio"></span> VENDECASAS TORREÓN</p>
+      <small class="opacity-75">Compra | Venta | Traspasos</small>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <button id="btnWhatsFloat" class="btn btn-success whatsapp-float">
+    <i class="bi bi-whatsapp"></i> WhatsApp
+  </button>
+
+  <!-- MODAL PROPIEDAD (FRONT) -->
+  <div class="modal fade" id="modalInteres" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Detalles de la propiedad</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-lg-7">
+              <img id="frontImgMain" class="thumb-lg" src="" alt="Imagen propiedad">
+              <div id="frontImgThumbs" class="d-flex flex-wrap gap-2 mt-2"></div>
+            </div>
+
+            <div class="col-lg-5">
+              <h5 id="frontTitulo" class="fw-bold mb-2"></h5>
+              <p id="frontDesc" class="text-muted mb-3"></p>
+
+              <div class="d-flex flex-column gap-1 mb-3">
+                <small><b>Tipo:</b> <span id="frontTipo"></span></small>
+                <small><b>Zona:</b> <span id="frontZona"></span></small>
+                <small><b>Precio:</b> <span id="frontPrecio"></span></small>
+
+                <!-- NUEVO -->
+                <small><b>Terreno:</b> <span id="frontTerreno"></span></small>
+                <small><b>Construcción:</b> <span id="frontConstruccion"></span></small>
+              </div>
+
+              <button id="btnEnviarWhatsModal" class="btn btn-success w-100">
+                <i class="bi bi-whatsapp me-2"></i> Enviar WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN ADMIN -->
+  <div class="modal fade" id="modalLoginAdmin" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Acceso Administrador</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Usuario</label>
+            <input id="adminUser" type="text" class="form-control" placeholder="*****" />
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label fw-semibold">Contraseña</label>
+            <input id="adminPass" type="password" class="form-control" placeholder="*****" />
+          </div>
+
+          <p id="adminLoginMsg" class="mt-2 mb-0 fw-semibold text-danger"></p>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button id="btnLoginAdmin" class="btn btn-dark">
+            <i class="bi bi-box-arrow-in-right me-2"></i> Entrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- MODAL ADMIN PANEL -->
+  <!-- ========================= -->
+  <div class="modal fade modal-admin" id="modalAdminPanel" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title fw-bold mb-0">Panel Administrador</h5>
+            <small class="text-muted">Gestión profesional de propiedades</small>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <span id="adminStatusBadge" class="badge text-bg-secondary px-3 py-2 rounded-pill">
+              No autenticado
+            </span>
+            <button id="btnCerrarSesionAdmin" class="btn btn-outline-dark btn-sm hidden">
+              <i class="bi bi-box-arrow-right me-2"></i> Cerrar sesión
+            </button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+        </div>
+
+        <div class="modal-body">
+          <div class="container-fluid">
+            <div class="row g-0 admin-wrap">
+
+              <!-- SIDEBAR -->
+              <div class="col-lg-3 admin-left p-3 admin-sidebar">
+                <div class="mb-3">
+                  <div class="fw-bold">MENÚ</div>
+                  <small class="text-muted">Administración</small>
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button id="tabDashboard" class="btn admin-navbtn active">
+                    <i class="bi bi-bar-chart-fill me-2"></i> Dashboard
+                  </button>
+                  <button id="tabPropiedades" class="btn admin-navbtn">
+                    <i class="bi bi-house-fill me-2"></i> Propiedades
+                  </button>
+                  <button id="tabAjustes" class="btn admin-navbtn">
+                    <i class="bi bi-gear-fill me-2"></i> Ajustes
+                  </button>
+                </div>
+
+                <hr>
+              </div>
+
+              <!-- CONTENT -->
+              <div class="col-lg-9 admin-right p-3">
+
+                <!-- ALERTS -->
+                <div id="adminAlertZone"></div>
+
+                <!-- DASHBOARD -->
+                <div id="viewDashboard">
+                  <div class="row g-3">
+                    <div class="col-md-4">
+                      <div class="card admin-card border-0">
+                        <div class="card-body">
+                          <div class="text-muted">Total de propiedades</div>
+                          <div id="statTotal" class="display-6 fw-bold">0</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-4">
+                      <div class="card admin-card border-0">
+                        <div class="card-body">
+                          <div class="text-muted">Ventas</div>
+                          <div id="statVentas" class="display-6 fw-bold">0</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-4">
+                      <div class="card admin-card border-0">
+                        <div class="card-body">
+                          <div class="text-muted">Traspasos</div>
+                          <div id="statTraspasos" class="display-6 fw-bold">0</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-3 p-3 bg-white border rounded-4 soft-shadow">
+                    <h6 class="fw-bold mb-2">
+                      <i class="bi bi-lightning-charge-fill me-2 text-primary"></i>
+                      Consejo rápido
+                    </h6>
+                    <div class="text-muted small">
+                      Mantén tus propiedades con buenas fotos y descripción clara.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PROPIEDADES -->
+                <div id="viewPropiedades" class="hidden">
+                  <div class="row g-3">
+
+                    <!-- FORM -->
+                    <div class="col-lg-5">
+                      <div class="card admin-card border-0 bg-white">
+                        <div class="card-body">
+
+                          <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h6 id="adminFormTitle" class="fw-bold mb-0">Agregar propiedad</h6>
+                            <span id="adminFormMode" class="badge text-bg-primary rounded-pill">Nuevo</span>
+                          </div>
+
+                          <input type="hidden" id="adminId">
+
+                          <div class="mb-2">
+                            <label class="form-label fw-semibold">Título</label>
+                            <input id="adminPropTitulo" type="text" class="form-control" placeholder="Ej: Casa en..." />
+                          </div>
+
+                          <div class="mb-2">
+                            <label class="form-label fw-semibold">Tipo</label>
+                            <select id="adminPropTipo" class="form-select">
+                              <option value="Venta">Venta</option>
+                            </select>
+                          </div>
+
+                          <div class="mb-2">
+                            <label class="form-label fw-semibold">Zona</label>
+                            <input id="adminPropZona" type="text" class="form-control" placeholder="Ej: Centro" />
+                          </div>
+
+                          <div class="mb-2">
+                            <label class="form-label fw-semibold">Precio</label>
+                            <input id="adminPropPrecio" type="text" class="form-control" placeholder="$1,000,000 MXN" />
+                          </div>
+
+                          <!-- NUEVO -->
+                          <div class="row g-2">
+                            <div class="col-md-6">
+                              <div class="mb-2">
+                                <label class="form-label fw-semibold">m² Terreno</label>
+                                <input id="adminPropTerreno" type="number" class="form-control" placeholder="Ej: 120" />
+                              </div>
+                            </div>
+
+                            <div class="col-md-6">
+                              <div class="mb-2">
+                                <label class="form-label fw-semibold">m² Construcción</label>
+                                <input id="adminPropConstruccion" type="number" class="form-control" placeholder="Ej: 90" />
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="mb-2">
+                            <label class="form-label fw-semibold">Descripción</label>
+                            <textarea id="adminPropDesc" class="form-control" rows="3" placeholder="Descripción..."></textarea>
+                          </div>
+
+                          <div class="mb-3">
+                            <label class="form-label fw-semibold">Imágenes (múltiples)</label>
+                            <input id="adminPropImgs" type="file" class="form-control" accept="image/*" multiple />
+                            <small class="text-muted">
+                              Máx 10 imágenes. Máx 3MB por imagen.
+                            </small>
+                          </div>
+
+                          <div id="adminPreviewImgs" class="d-flex flex-wrap gap-2 mb-3"></div>
+
+                          <div class="d-grid gap-2">
+                            <button id="btnGuardarPropiedad" class="btn btn-dark">
+                              <i class="bi bi-save2-fill me-2"></i> Guardar propiedad
+                            </button>
+
+                            <button id="btnCancelarEdicion" class="btn btn-outline-secondary hidden">
+                              Cancelar edición
+                            </button>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- TABLE -->
+                    <div class="col-lg-7">
+                      <div class="card admin-card border-0 bg-white">
+                        <div class="card-body">
+
+                          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                            <div>
+                              <h6 class="fw-bold mb-0">Lista de propiedades</h6>
+                              <small class="text-muted">Editar o eliminar.</small>
+                            </div>
+
+                            <div style="max-width: 260px; width:100%;">
+                              <div class="input-group">
+                                <span class="input-group-text bg-white border-0" style="border-radius: 14px 0 0 14px;">
+                                  <i class="bi bi-search"></i>
+                                </span>
+                                <input id="adminBuscar" type="text" class="form-control" placeholder="Buscar..."
+                                  style="border-radius: 0 14px 14px 0;">
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="table-responsive">
+                            <table class="table align-middle">
+                              <thead>
+                                <tr>
+                                  <th>Propiedad</th>
+                                  <th>Tipo</th>
+                                  <th>Zona</th>
+                                  <th>Precio</th>
+                                  <th class="text-end">Acciones</th>
+                                </tr>
+                              </thead>
+                              <tbody id="adminTablaPropiedades"></tbody>
+                            </table>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+                <!-- AJUSTES -->
+                <div id="viewAjustes" class="hidden">
+                  <div class="card admin-card border-0 bg-white">
+                    <div class="card-body">
+                      <h6 class="fw-bold mb-2">Ajustes</h6>
+                      <p class="text-muted">
+                        Opciones del sistema.
+                      </p>
+
+                      <div class="p-3 bg-light border rounded-4">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                          <div>
+                            <div class="fw-bold">Eliminar todas las propiedades</div>
+                            <small class="text-muted">
+                              Borra todas las propiedades registradas en MongoDB.
+                            </small>
+                          </div>
+                          <button id="btnResetData" class="btn btn-outline-danger">
+                            <i class="bi bi-trash3-fill me-2"></i> Eliminar todo
+                          </button>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JS -->
+  <script>
+    // =========================
+    // FIX iOS SAFARI (replaceAll)
+    // =========================
+    // Safari viejo no soporta replaceAll
+    if (!String.prototype.replaceAll) {
+      String.prototype.replaceAll = function(search, replacement) {
+        const target = this;
+        return target.split(search).join(replacement);
+      };
+    }
+
+    // =========================
+    // CONFIG
+    // =========================
+    const WHATSAPP_NUMBER = "5218712328625"; // <-- TU NÚMERO YA PUESTO
+
+    // =========================
+    // API BASE URL (Render)
+    // =========================
+    // En local se usa "" (mismo host).
+    // En producción (Netlify) se usa la URL de Render.
+    const API_BASE =
+      (location.hostname.includes("localhost") || location.hostname.includes("127.0.0.1"))
+        ? ""
+        : "https://vendecasas-backend.onrender.com";
+
+    // LOGIN ADMIN (CAMBIA ESTO)
+    const ADMIN_USER = "admin";
+    const ADMIN_PASS = "1234";
+
+    // =========================
+    // DATA (MONGO)
+    // =========================
+    let propiedades = [];
+
+    // =========================
+    // ELEMENTS (FRONT)
+    // =========================
+    const lista = document.getElementById("listaPropiedades");
+    const buscador = document.getElementById("buscador");
+    const anio = document.getElementById("anio");
+
+    const modalInteres = new bootstrap.Modal(document.getElementById("modalInteres"));
+    const btnEnviarWhatsModal = document.getElementById("btnEnviarWhatsModal");
+
+    const frontImgMain = document.getElementById("frontImgMain");
+    const frontImgThumbs = document.getElementById("frontImgThumbs");
+    const frontTitulo = document.getElementById("frontTitulo");
+    const frontDesc = document.getElementById("frontDesc");
+    const frontTipo = document.getElementById("frontTipo");
+    const frontZona = document.getElementById("frontZona");
+    const frontPrecio = document.getElementById("frontPrecio");
+
+    // NUEVO
+    const frontTerreno = document.getElementById("frontTerreno");
+    const frontConstruccion = document.getElementById("frontConstruccion");
+
+    let propiedadSeleccionada = null;
+
+    // =========================
+    // MODALS
+    // =========================
+    const modalLoginAdmin = new bootstrap.Modal(document.getElementById("modalLoginAdmin"));
+    const modalAdminPanel = new bootstrap.Modal(document.getElementById("modalAdminPanel"));
+
+    // =========================
+    // ELEMENTS (ADMIN)
+    // =========================
+    const btnAdmin = document.getElementById("btnAdmin");
+
+    const btnLoginAdmin = document.getElementById("btnLoginAdmin");
+    const adminUser = document.getElementById("adminUser");
+    const adminPass = document.getElementById("adminPass");
+    const adminLoginMsg = document.getElementById("adminLoginMsg");
+
+    const adminStatusBadge = document.getElementById("adminStatusBadge");
+    const btnCerrarSesionAdmin = document.getElementById("btnCerrarSesionAdmin");
+
+    const tabDashboard = document.getElementById("tabDashboard");
+    const tabPropiedades = document.getElementById("tabPropiedades");
+    const tabAjustes = document.getElementById("tabAjustes");
+
+    const viewDashboard = document.getElementById("viewDashboard");
+    const viewPropiedades = document.getElementById("viewPropiedades");
+    const viewAjustes = document.getElementById("viewAjustes");
+
+    const statTotal = document.getElementById("statTotal");
+    const statVentas = document.getElementById("statVentas");
+    const statTraspasos = document.getElementById("statTraspasos");
+
+    const adminAlertZone = document.getElementById("adminAlertZone");
+
+    const adminId = document.getElementById("adminId");
+    const adminPropTitulo = document.getElementById("adminPropTitulo");
+    const adminPropTipo = document.getElementById("adminPropTipo");
+    const adminPropZona = document.getElementById("adminPropZona");
+    const adminPropPrecio = document.getElementById("adminPropPrecio");
+
+    // NUEVO
+    const adminPropTerreno = document.getElementById("adminPropTerreno");
+    const adminPropConstruccion = document.getElementById("adminPropConstruccion");
+
+    const adminPropDesc = document.getElementById("adminPropDesc");
+    const adminPropImgs = document.getElementById("adminPropImgs");
+
+    const adminPreviewImgs = document.getElementById("adminPreviewImgs");
+
+    const btnGuardarPropiedad = document.getElementById("btnGuardarPropiedad");
+    const btnCancelarEdicion = document.getElementById("btnCancelarEdicion");
+    const adminFormTitle = document.getElementById("adminFormTitle");
+    const adminFormMode = document.getElementById("adminFormMode");
+
+    const adminTablaPropiedades = document.getElementById("adminTablaPropiedades");
+    const adminBuscar = document.getElementById("adminBuscar");
+
+    const btnResetData = document.getElementById("btnResetData");
+
+    // =========================
+    // HELPERS
+    // =========================
+    function showAdminAlert(type, text) {
+      adminAlertZone.innerHTML = `
+        <div class="alert alert-${type} rounded-4 soft-shadow" role="alert">
+          <div class="fw-semibold">${text}</div>
+        </div>
+      `;
+      setTimeout(() => adminAlertZone.innerHTML = "", 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function normalizarImagen(img) {
+      if (!img) return "";
+      if (typeof img !== "string") return "";
+
+      if (img.startsWith("data:image/")) return img;
+
+      // si viene base64 sin encabezado:
+      return `data:image/jpeg;base64,${img}`;
+    }
+
+    // =========================
+    // FETCH CON TIMEOUT (FIX NETLIFY + RENDER)
+    // =========================
+    function fetchConTimeout(url, options = {}, timeout = 15000) {
+      return Promise.race([
+        fetch(url, options),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("timeout")), timeout)
+        )
+      ]);
+    }
+
+    // =========================
+    // API HELPERS (FIX JSON ERROR)
+    // =========================
+    async function safeJson(res) {
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        return null;
+      }
+      try {
+        return await res.json();
+      } catch {
+        return null;
+      }
+    }
+
+    async function apiGet(url) {
+      try {
+        const res = await fetchConTimeout(url, {}, 15000);
+        const data = await safeJson(res);
+        return data ?? [];
+      } catch {
+        return [];
+      }
+    }
+
+    async function apiPost(url, body) {
+      try {
+        const res = await fetchConTimeout(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        }, 15000);
+
+        const data = await safeJson(res);
+        return data ?? { ok: false, error: "Respuesta no válida del servidor" };
+      } catch {
+        return { ok: false, error: "No se pudo conectar con el servidor" };
+      }
+    }
+
+    async function apiPut(url, body) {
+      try {
+        const res = await fetchConTimeout(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        }, 15000);
+
+        const data = await safeJson(res);
+        return data ?? { ok: false, error: "Respuesta no válida del servidor" };
+      } catch {
+        return { ok: false, error: "No se pudo conectar con el servidor" };
+      }
+    }
+
+    async function apiDelete(url) {
+      try {
+        const res = await fetchConTimeout(url, {
+          method: "DELETE"
+        }, 15000);
+
+        const data = await safeJson(res);
+        return data ?? { ok: false, error: "Respuesta no válida del servidor" };
+      } catch {
+        return { ok: false, error: "No se pudo conectar con el servidor" };
+      }
+    }
+
+    // =========================
+    // WHATSAPP HELPERS
+    // =========================
+    function abrirWhatsApp(mensaje) {
+      const texto = encodeURIComponent(mensaje);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${texto}`;
+
+      // FIX iOS:
+      // Safari a veces bloquea window.open, así que usamos fallback
+      const w = window.open(url, "_blank");
+
+      // Si Safari bloquea, redirige en la misma pestaña
+      if (!w || w.closed || typeof w.closed === "undefined") {
+        window.location.href = url;
+      }
+    }
+
+    function enviarWhatsAppContacto({ nombre, telefono, mensaje }) {
+      const texto =
+`📩 Nuevo mensaje desde la web
+
+👤 Nombre: ${nombre}
+📞 Teléfono: ${telefono}
+
+📝 Mensaje:
+${mensaje}`;
+
+      abrirWhatsApp(texto);
+    }
+
+    // =========================
+    // INIT
+    // =========================
+    anio.textContent = new Date().getFullYear();
+
+    async function cargarPropiedades() {
+      try {
+        const data = await apiGet(`${API_BASE}/api/propiedades`);
+        propiedades = Array.isArray(data) ? data : [];
+      } catch (e) {
+        propiedades = [];
+      }
+    }
+
+    async function refrescarTodo() {
+      await cargarPropiedades();
+      renderPropiedades(propiedades);
+      actualizarDashboard();
+      renderTablaAdmin(propiedades);
+    }
+
+    refrescarTodo();
+
+    // =========================
+    // FRONT RENDER
+    // =========================
+    function renderPropiedades(data) {
+      lista.innerHTML = "";
+
+      if (data.length === 0) {
+        lista.innerHTML = `
+          <div class="col-12">
+            <div class="alert alert-warning rounded-4">
+              No hay propiedades registradas todavía.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      data.forEach((p) => {
+        const col = document.createElement("div");
+        col.className = "col-md-6 col-lg-4";
+
+        const portada = (p.imagenes && p.imagenes.length > 0)
+          ? normalizarImagen(p.imagenes[0])
+          : "";
+
+        // IMPORTANTE:
+        // MongoDB te devuelve _id, no id
+        // así que aquí usamos p._id si existe
+        const propId = p._id || p.id;
+
+        col.innerHTML = `
+          <div class="card h-100 rounded-4 prop-card overflow-hidden">
+            ${
+              portada
+                ? `<img src="${portada}" class="w-100" style="height: 210px; object-fit: cover;" alt="Imagen">`
+                : `<div class="bg-light d-flex align-items-center justify-content-center" style="height:210px;">
+                    <span class="text-muted fw-semibold">Sin imagen</span>
+                  </div>`
+            }
+
+            <div class="card-body p-4">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <h5 class="card-title fw-bold mb-1">${escapeHtml(p.titulo)}</h5>
+              </div>
+
+              <p class="text-muted mb-3" style="min-height: 48px;">
+                ${escapeHtml(p.descripcion)}
+              </p>
+
+              <div class="d-flex flex-column gap-1 mb-3">
+                <small><b>Tipo:</b> ${escapeHtml(p.tipo)}</small>
+                <small><b>Zona:</b> ${escapeHtml(p.zona)}</small>
+
+                <!-- NUEVO -->
+                <small><b>Terreno:</b> ${escapeHtml(p.terrenoM2 || "—")} m²</small>
+                <small><b>Construcción:</b> ${escapeHtml(p.construccionM2 || "—")} m²</small>
+
+                <div class="mt-2">
+                  <span class="prop-price">
+                    <i class="bi bi-currency-dollar"></i>
+                    ${escapeHtml(p.precio)}
+                  </span>
+                </div>
+              </div>
+
+              <button class="btn btn-primary w-100" onclick="abrirModal('${propId}')">
+                <i class="bi bi-eye-fill me-2"></i> Ver detalles
+              </button>
+            </div>
+          </div>
+        `;
+
+        lista.appendChild(col);
+      });
+    }
+
+    // =========================
+    // SEARCH FRONT
+    // =========================
+    function filtrar(texto) {
+      const t = texto.toLowerCase();
+      const filtradas = propiedades.filter((p) => {
+        return (
+          (p.titulo || "").toLowerCase().includes(t) ||
+          (p.tipo || "").toLowerCase().includes(t) ||
+          (p.zona || "").toLowerCase().includes(t) ||
+          (p.precio || "").toLowerCase().includes(t)
+        );
+      });
+      renderPropiedades(filtradas);
+    }
+
+    buscador.addEventListener("input", () => filtrar(buscador.value));
+
+    // =========================
+    // HERO / BUTTONS
+    // =========================
+    document.getElementById("btnBuscarHero").addEventListener("click", () => {
+      const texto = document.getElementById("buscadorHero").value.trim();
+      if (!texto) {
+        abrirWhatsApp("Hola, quiero información sobre la compra de casas en Torreón.");
+        return;
+      }
+      abrirWhatsApp(`Hola, quiero información: ${texto}`);
+    });
+
+    document.getElementById("btnVerPropiedades").addEventListener("click", () => {
+      document.getElementById("propiedades").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("btnWhatsHero").addEventListener("click", () => {
+      abrirWhatsApp("Hola, quiero información sobre la compra de casas en Torreón.");
+    });
+
+    document.getElementById("btnWhatsFloat").addEventListener("click", () => {
+      abrirWhatsApp("Hola, quiero información sobre la compra de casas en Torreón.");
+    });
+
+    // =========================
+    // FRONT MODAL DETAILS
+    // =========================
+    window.abrirModal = function(id) {
+      propiedadSeleccionada = propiedades.find((p) => (p._id || p.id) == id);
+      if (!propiedadSeleccionada) return;
+
+      frontTitulo.textContent = propiedadSeleccionada.titulo;
+      frontDesc.textContent = propiedadSeleccionada.descripcion;
+      frontTipo.textContent = propiedadSeleccionada.tipo;
+      frontZona.textContent = propiedadSeleccionada.zona;
+      frontPrecio.textContent = propiedadSeleccionada.precio;
+
+      // NUEVO
+      frontTerreno.textContent = (propiedadSeleccionada.terrenoM2 || "—") + " m²";
+      frontConstruccion.textContent = (propiedadSeleccionada.construccionM2 || "—") + " m²";
+
+      const imgs = Array.isArray(propiedadSeleccionada.imagenes) ? propiedadSeleccionada.imagenes : [];
+      const imgsNorm = imgs.map(normalizarImagen).filter(Boolean);
+
+      if (imgsNorm.length > 0) {
+        frontImgMain.src = imgsNorm[0];
+      } else {
+        frontImgMain.src = "";
+        frontImgMain.alt = "Sin imagen";
+      }
+
+      frontImgThumbs.innerHTML = "";
+
+      if (imgsNorm.length > 0) {
+        imgsNorm.forEach((src) => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.className = "thumb";
+          img.alt = "Imagen";
+          img.style.cursor = "pointer";
+          img.onclick = () => frontImgMain.src = src;
+          frontImgThumbs.appendChild(img);
+        });
+      } else {
+        frontImgThumbs.innerHTML = `<small class="text-muted">No hay imágenes registradas.</small>`;
+      }
+
+      modalInteres.show();
+    };
+
+    btnEnviarWhatsModal.addEventListener("click", () => {
+      if (!propiedadSeleccionada) return;
+      abrirWhatsApp(
+        `Hola, me interesa esta propiedad: ${propiedadSeleccionada.titulo} (${propiedadSeleccionada.zona}). ¿Me das más información?`
+      );
+    });
+
+    // =========================
+    // CONTACT FORM -> API + WHATSAPP
+    // =========================
+    document.getElementById("formContacto").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const mensaje = document.getElementById("mensaje").value.trim();
+
+      if (!nombre || !telefono || !mensaje) return;
+
+      // 1) Guardar en Mongo
+      try {
+        const r = await apiPost(`${API_BASE}/api/contacto`, { nombre, telefono, mensaje });
+
+        if (!r?.ok) {
+          document.getElementById("respuestaForm").textContent =
+            "Ocurrió un error al enviar el mensaje.";
+          return;
+        }
+      } catch {
+        document.getElementById("respuestaForm").textContent =
+          "No se pudo conectar con el servidor, pero se abrirá WhatsApp.";
+      }
+
+      // 2) Abrir WhatsApp con el mensaje listo
+      enviarWhatsAppContacto({ nombre, telefono, mensaje });
+
+      document.getElementById("respuestaForm").textContent =
+        `Listo ${nombre} ✅ Se abrió WhatsApp para enviar tu mensaje.`;
+
+      e.target.reset();
+    });
+
+    // =========================
+    // ADMIN AUTH (LOCAL)
+    // =========================
+    let adminAutenticado = false;
+
+    function isAdminAuth() {
+      return adminAutenticado === true;
+    }
+
+    function setAdminAuth(val) {
+      adminAutenticado = val === true;
+    }
+
+    function actualizarUIAdmin() {
+      if (isAdminAuth()) {
+        adminStatusBadge.textContent = "Autenticado";
+        adminStatusBadge.className = "badge text-bg-success px-3 py-2 rounded-pill";
+        btnCerrarSesionAdmin.classList.remove("hidden");
+      } else {
+        adminStatusBadge.textContent = "No autenticado";
+        adminStatusBadge.className = "badge text-bg-secondary px-3 py-2 rounded-pill";
+        btnCerrarSesionAdmin.classList.add("hidden");
+      }
+    }
+
+    btnAdmin.addEventListener("click", () => {
+      adminLoginMsg.textContent = "";
+      adminUser.value = "";
+      adminPass.value = "";
+
+      if (isAdminAuth()) {
+        actualizarUIAdmin();
+        actualizarDashboard();
+        renderTablaAdmin(propiedades);
+        modalAdminPanel.show();
+        return;
+      }
+
+      modalLoginAdmin.show();
+    });
+
+    btnLoginAdmin.addEventListener("click", async () => {
+      const u = adminUser.value.trim();
+      const p = adminPass.value.trim();
+
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        setAdminAuth(true);
+        modalLoginAdmin.hide();
+
+        actualizarUIAdmin();
+        await refrescarTodo();
+
+        showAdminAlert("success", "Acceso concedido. Bienvenido.");
+        modalAdminPanel.show();
+      } else {
+        adminLoginMsg.textContent = "Usuario o contraseña incorrectos.";
+      }
+    });
+
+    btnCerrarSesionAdmin.addEventListener("click", () => {
+      setAdminAuth(false);
+      actualizarUIAdmin();
+      showAdminAlert("info", "Sesión cerrada.");
+      modalAdminPanel.hide();
+    });
+
+    // =========================
+    // ADMIN SIDEBAR TABS
+    // =========================
+    function setActiveTab(tabBtn) {
+      [tabDashboard, tabPropiedades, tabAjustes].forEach(b => b.classList.remove("active"));
+      tabBtn.classList.add("active");
+    }
+
+    function showView(view) {
+      [viewDashboard, viewPropiedades, viewAjustes].forEach(v => v.classList.add("hidden"));
+      view.classList.remove("hidden");
+    }
+
+    tabDashboard.addEventListener("click", () => {
+      setActiveTab(tabDashboard);
+      showView(viewDashboard);
+    });
+
+    tabPropiedades.addEventListener("click", () => {
+      setActiveTab(tabPropiedades);
+      showView(viewPropiedades);
+    });
+
+    tabAjustes.addEventListener("click", () => {
+      setActiveTab(tabAjustes);
+      showView(viewAjustes);
+    });
+
+    // =========================
+    // ADMIN DASHBOARD STATS
+    // =========================
+    function actualizarDashboard() {
+      statTotal.textContent = propiedades.length;
+      statVentas.textContent = propiedades.filter(p => p.tipo === "Venta").length;
+      statTraspasos.textContent = propiedades.filter(p => p.tipo === "Traspaso").length;
+    }
+
+    // =========================
+    // ADMIN CRUD
+    // =========================
+    let imagenesTemp = [];
+
+    function limpiarFormAdmin() {
+      adminId.value = "";
+      adminPropTitulo.value = "";
+      adminPropTipo.value = "Venta";
+      adminPropZona.value = "";
+      adminPropPrecio.value = "";
+
+      // NUEVO
+      adminPropTerreno.value = "";
+      adminPropConstruccion.value = "";
+
+      adminPropDesc.value = "";
+      adminPropImgs.value = "";
+      adminPreviewImgs.innerHTML = "";
+      imagenesTemp = [];
+
+      adminFormTitle.textContent = "Agregar propiedad";
+      adminFormMode.textContent = "Nuevo";
+      adminFormMode.className = "badge text-bg-primary rounded-pill";
+      btnCancelarEdicion.classList.add("hidden");
+    }
+
+    limpiarFormAdmin();
+
+    function renderTablaAdmin(data) {
+      adminTablaPropiedades.innerHTML = "";
+
+      if (data.length === 0) {
+        adminTablaPropiedades.innerHTML = `
+          <tr>
+            <td colspan="5">
+              <div class="alert alert-warning rounded-4 mb-0">
+                No hay propiedades registradas.
+              </div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      data.forEach((p) => {
+        const tr = document.createElement("tr");
+        const propId = p._id || p.id;
+
+        tr.innerHTML = `
+          <td>
+            <div class="fw-semibold">${escapeHtml(p.titulo)}</div>
+            <small class="text-muted">${escapeHtml(p.descripcion)}</small>
+          </td>
+          <td><span class="badge text-bg-primary">${escapeHtml(p.tipo)}</span></td>
+          <td>${escapeHtml(p.zona)}</td>
+          <td>${escapeHtml(p.precio)}</td>
+          <td class="text-end">
+            <button class="btn btn-outline-dark btn-sm me-2" onclick="adminEditar('${propId}')">
+              Editar
+            </button>
+            <button class="btn btn-outline-danger btn-sm" onclick="adminEliminar('${propId}')">
+              Eliminar
+            </button>
+          </td>
+        `;
+
+        adminTablaPropiedades.appendChild(tr);
+      });
+    }
+
+    adminBuscar.addEventListener("input", () => {
+      const t = adminBuscar.value.toLowerCase().trim();
+
+      const filtradas = propiedades.filter((p) => {
+        return (
+          (p.titulo || "").toLowerCase().includes(t) ||
+          (p.tipo || "").toLowerCase().includes(t) ||
+          (p.zona || "").toLowerCase().includes(t) ||
+          (p.precio || "").toLowerCase().includes(t)
+        );
+      });
+
+      renderTablaAdmin(filtradas);
+    });
+
+    // =========================
+    // IMAGES MULTIPLE -> BASE64
+    // =========================
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    adminPropImgs.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+
+      if (files.length === 0) {
+        imagenesTemp = [];
+        adminPreviewImgs.innerHTML = "";
+        return;
+      }
+
+      if (files.length > 10) {
+        adminPropImgs.value = "";
+        imagenesTemp = [];
+        adminPreviewImgs.innerHTML = "";
+        showAdminAlert("warning", "Máximo 10 imágenes por propiedad.");
+        return;
+      }
+
+      imagenesTemp = [];
+
+      for (const f of files) {
+        if (f.size > 3 * 1024 * 1024) {
+          showAdminAlert("warning", "Una imagen pesa demasiado (máx 3MB).");
+          continue;
+        }
+        const b64 = await fileToBase64(f);
+        imagenesTemp.push(b64);
+      }
+
+      renderPreviewTempImgs();
+    });
+
+    function renderPreviewTempImgs() {
+      adminPreviewImgs.innerHTML = "";
+
+      if (imagenesTemp.length === 0) {
+        adminPreviewImgs.innerHTML = `<small class="text-muted">No hay imágenes seleccionadas.</small>`;
+        return;
+      }
+
+      imagenesTemp.forEach((src, index) => {
+        const wrap = document.createElement("div");
+        wrap.className = "position-relative";
+
+        wrap.innerHTML = `
+          <img src="${normalizarImagen(src)}" class="thumb" alt="preview">
+          <button type="button"
+            class="btn btn-sm btn-danger position-absolute top-0 end-0"
+            style="transform: translate(35%, -35%); border-radius: 999px; padding: 2px 7px;">
+            ×
+          </button>
+        `;
+
+        wrap.querySelector("button").addEventListener("click", () => {
+          imagenesTemp.splice(index, 1);
+          renderPreviewTempImgs();
+        });
+
+        adminPreviewImgs.appendChild(wrap);
+      });
+    }
+
+    // =========================
+    // SAVE / EDIT (API)
+    // =========================
+    btnGuardarPropiedad.addEventListener("click", async () => {
+      if (!isAdminAuth()) {
+        showAdminAlert("danger", "No tienes acceso. Inicia sesión.");
+        return;
+      }
+
+      const id = adminId.value.trim();
+
+      const titulo = adminPropTitulo.value.trim();
+      const tipo = adminPropTipo.value;
+      const zona = adminPropZona.value.trim();
+      const precio = adminPropPrecio.value.trim();
+
+      // =========================
+      // ✅ FIX: enviar como Number
+      // =========================
+      const terrenoM2 = adminPropTerreno.value.trim() ? Number(adminPropTerreno.value) : null;
+      const construccionM2 = adminPropConstruccion.value.trim() ? Number(adminPropConstruccion.value) : null;
+
+      const descripcion = adminPropDesc.value.trim();
+
+      if (!titulo || !zona || !precio || !descripcion) {
+        showAdminAlert("danger", "Completa todos los campos.");
+        return;
+      }
+
+      try {
+        if (id) {
+          const idx = propiedades.findIndex(p => (p._id || p.id) == id);
+          if (idx === -1) return;
+
+          const imagenesFinal = (imagenesTemp.length > 0)
+            ? imagenesTemp
+            : (Array.isArray(propiedades[idx].imagenes) ? propiedades[idx].imagenes : []);
+
+          const r = await apiPut(`${API_BASE}/api/propiedades/${id}`, {
+            titulo,
+            tipo,
+            zona,
+            precio,
+            descripcion,
+            terrenoM2,
+            construccionM2,
+            imagenes: imagenesFinal
+          });
+
+          if (r?.error) {
+            showAdminAlert("danger", r.error);
+            return;
+          }
+
+          showAdminAlert("success", "Propiedad actualizada.");
+        } else {
+          const r = await apiPost(`${API_BASE}/api/propiedades`, {
+            titulo,
+            tipo,
+            zona,
+            precio,
+            descripcion,
+            terrenoM2,
+            construccionM2,
+            imagenes: imagenesTemp
+          });
+
+          if (r?.error) {
+            showAdminAlert("danger", r.error);
+            return;
+          }
+
+          showAdminAlert("success", "Propiedad agregada.");
+        }
+
+        await refrescarTodo();
+        limpiarFormAdmin();
+      } catch {
+        showAdminAlert("danger", "Error al guardar. Revisa tu servidor.");
+      }
+    });
+
+    btnCancelarEdicion.addEventListener("click", () => {
+      limpiarFormAdmin();
+      showAdminAlert("info", "Edición cancelada.");
+    });
+
+    window.adminEditar = function(id) {
+      if (!isAdminAuth()) return;
+
+      const p = propiedades.find(x => (x._id || x.id) == id);
+      if (!p) return;
+
+      adminId.value = p._id || p.id;
+      adminPropTitulo.value = p.titulo;
+      adminPropTipo.value = p.tipo;
+      adminPropZona.value = p.zona;
+      adminPropPrecio.value = p.precio;
+
+      // NUEVO
+      adminPropTerreno.value = p.terrenoM2 || "";
+      adminPropConstruccion.value = p.construccionM2 || "";
+
+      adminPropDesc.value = p.descripcion;
+
+      imagenesTemp = [];
+      adminPropImgs.value = "";
+
+      adminPreviewImgs.innerHTML = "";
+
+      const imgs = Array.isArray(p.imagenes) ? p.imagenes : [];
+      const imgsNorm = imgs.map(normalizarImagen).filter(Boolean);
+
+      if (imgsNorm.length > 0) {
+        imgsNorm.forEach((src) => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.className = "thumb";
+          img.alt = "img";
+          adminPreviewImgs.appendChild(img);
+        });
+
+        const note = document.createElement("div");
+        note.className = "small text-muted mt-2";
+        note.textContent = "Imágenes actuales. Si seleccionas nuevas, se reemplazan.";
+        adminPreviewImgs.appendChild(note);
+      } else {
+        adminPreviewImgs.innerHTML = `<small class="text-muted">Esta propiedad no tiene imágenes.</small>`;
+      }
+
+      adminFormTitle.textContent = "Editar propiedad";
+      adminFormMode.textContent = "Editando";
+      adminFormMode.className = "badge text-bg-warning rounded-pill";
+      btnCancelarEdicion.classList.remove("hidden");
+
+      setActiveTab(tabPropiedades);
+      showView(viewPropiedades);
+
+      showAdminAlert("info", "Modo edición activado.");
+    };
+
+    window.adminEliminar = async function(id) {
+      if (!isAdminAuth()) return;
+
+      const p = propiedades.find(x => (x._id || x.id) == id);
+      if (!p) return;
+
+      const ok = confirm(`¿Seguro que quieres eliminar: "${p.titulo}"?`);
+      if (!ok) return;
+
+      try {
+        const r = await apiDelete(`${API_BASE}/api/propiedades/${id}`);
+        if (r?.error) {
+          showAdminAlert("danger", r.error);
+          return;
+        }
+
+        showAdminAlert("success", "Propiedad eliminada.");
+        await refrescarTodo();
+        limpiarFormAdmin();
+      } catch {
+        showAdminAlert("danger", "Error al eliminar. Revisa tu servidor.");
+      }
+    };
+
+    // =========================
+    // RESET DATA (VACÍO)
+    // =========================
+    btnResetData.addEventListener("click", async () => {
+      if (!isAdminAuth()) {
+        showAdminAlert("danger", "No tienes acceso.");
+        return;
+      }
+
+      const ok = confirm("¿Seguro que quieres eliminar TODO? Se borrarán propiedades e imágenes.");
+      if (!ok) return;
+
+      try {
+        const r = await apiDelete(`${API_BASE}/api/propiedades`);
+
+        if (r?.error) {
+          showAdminAlert("danger", r.error);
+          return;
+        }
+
+        showAdminAlert("success", "Todas las propiedades fueron eliminadas.");
+        await refrescarTodo();
+        limpiarFormAdmin();
+      } catch {
+        showAdminAlert("danger", "Error al eliminar. Revisa tu servidor.");
+      }
+    });
+
+    // =========================
+    // OPEN PANEL WHEN MODAL SHOWS
+    // =========================
+    document.getElementById("modalAdminPanel").addEventListener("shown.bs.modal", async () => {
+      actualizarUIAdmin();
+      await refrescarTodo();
+
+      // por defecto dashboard
+      setActiveTab(tabDashboard);
+      showView(viewDashboard);
+    });
+
+    // =========================
+    // NAVBAR HIDE ON SCROLL
+    // =========================
+    let lastScrollY = window.scrollY;
+    const nav = document.querySelector(".navbar");
+
+    window.addEventListener("scroll", () => {
+      const currentScroll = window.scrollY;
+
+      // sombra cuando se baja un poco
+      if (currentScroll > 10) {
+        nav.classList.add("nav-shadow");
+      } else {
+        nav.classList.remove("nav-shadow");
+      }
+
+      // esconder si baja, mostrar si sube
+      if (currentScroll > lastScrollY && currentScroll > 120) {
+        nav.classList.add("nav-hidden");
+      } else {
+        nav.classList.remove("nav-hidden");
+      }
+
+      lastScrollY = currentScroll;
+    });
+  </script>
+
+</body>
+</html>
